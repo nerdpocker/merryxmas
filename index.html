@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Merry Xmas, Love</title>
+<title>Merry Xmas</title>
 <link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&family=Caveat:wght@500&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0b1226;--bg2:#15244a;--ink:#eaf0fa;--mute:#9fb0cc;--amber:#ffb347;--berry:#e0506b;--pine:#1f5a49;
@@ -181,7 +181,7 @@ footer{text-align:center;color:var(--mute);font-size:1rem;padding-bottom:50px}
     <rect x="175" y="498" width="30" height="26" rx="2" fill="#ffd27a"/><rect x="175" y="498" width="30" height="26" rx="2" fill="none" stroke="#5b2a2e" stroke-width="2"/>
   </svg>
   <div class="words" id="words">
-    <small>for <span contenteditable="true" spellcheck="false" id="n1">Love</span></small>
+    <small>for <span contenteditable="true" spellcheck="false" id="n1"></span></small>
     <h1><span class="l1">Merry</span><span class="l2">Christmas</span></h1>
     <svg class="holly" viewBox="0 0 220 44" aria-hidden="true">
       <path d="M8 22H50M170 22H212" stroke="#ffcf63" stroke-width="1.3" stroke-linecap="round"/>
@@ -190,15 +190,15 @@ footer{text-align:center;color:var(--mute);font-size:1rem;padding-bottom:50px}
       <g fill="#e0506b"><circle cx="110" cy="20" r="5.5"/><circle cx="103" cy="26" r="5"/><circle cx="117" cy="26" r="5"/></g>
       <g fill="#fff" opacity=".7"><circle cx="108.5" cy="18" r="1.5"/><circle cx="101.8" cy="24.2" r="1.3"/><circle cx="115.8" cy="24.2" r="1.3"/></g>
     </svg>
-    <p class="wish">Okay, I made you a little something.<br>Hope you like it.</p>
+    <p class="wish" data-t="wish"></p>
   </div>
   <canvas id="frost"></canvas>
-  <button class="skip" id="skip">just show me</button>
+  <button class="skip" id="skip" data-t="skipBtn"></button>
 </header>
 
 <section class="tree"><div class="wrap">
-  <h2>Our little tree</h2>
-  <p class="hint">Tap every ornament. Each one’s something I should tell you more often.</p>
+  <h2 data-t="treeTitle"></h2>
+  <p class="hint" data-t="treeHint"></p>
   <svg class="t" viewBox="0 0 300 370" id="tree">
     <defs>
       <linearGradient id="gA" x1="0" x2="1"><stop offset="0" stop-color="#0c3027"/><stop offset=".55" stop-color="#2f8266"/><stop offset="1" stop-color="#123f33"/></linearGradient>
@@ -223,23 +223,23 @@ footer{text-align:center;color:var(--mute);font-size:1rem;padding-bottom:50px}
     <path id="star" d="M150 4l7 14 15 2-11 11 3 15-14-8-14 8 3-15-11-11 15-2z"/>
     <path id="rays" d="M150-2V-12M134.5 4.5L127.5-2.5M165.5 4.5L172.5-2.5M172 20H182M128 20H118" stroke="#ffd27a" stroke-width="2" stroke-linecap="round" fill="none"/>
   </svg>
-  <div class="card" id="card"><p style="color:var(--mute)">Go ahead, tap one…</p></div>
-  <div class="prog" id="prog">0 of 6 lit</div>
-  <button class="nx" id="toLetter">Open the letter</button>
+  <div class="card" id="card"><p style="color:var(--mute)" data-t="treeStart"></p></div>
+  <div class="prog" id="prog"></div>
+  <button class="nx" id="toLetter" data-t="toLetterBtn"></button>
 </div></section>
 
 <section id="letterSec"><div class="wrap">
-  <div class="lock" id="lock">There’s a letter in here for you. Light up all the ornaments first.</div>
+  <div class="lock" id="lock" data-t="lockText"></div>
   <div id="open">
     <div class="letter">
-      <p>Hey <span contenteditable="true" spellcheck="false" id="n2">Love</span>,</p>
-      <p contenteditable="true" spellcheck="false" style="border:0">So. I’m bad at big speeches, so I’ll keep it short. This year was a lot, but the best parts were mostly just regular days with you. Funny how that works.</p>
-      <p contenteditable="true" spellcheck="false" style="border:0">All I want for Christmas is a lazy morning next to you, coffee in hand, telling the same stories you’ve heard a hundred times. Love you lots. Merry Christmas.</p>
-      <p class="ttd">xo,<br><span contenteditable="true" spellcheck="false" id="n3">Me</span></p>
+      <p><span data-t="letterHi"></span> <span contenteditable="true" spellcheck="false" id="n2"></span>,</p>
+      <p contenteditable="true" spellcheck="false" style="border:0" data-t="letter1"></p>
+      <p contenteditable="true" spellcheck="false" style="border:0" data-t="letter2"></p>
+      <p class="ttd"><span data-t="signoff"></span><br><span contenteditable="true" spellcheck="false" id="n3"></span></p>
     </div>
-    <button class="nx show" id="toGift">Wait, there’s more</button>
+    <button class="nx show" id="toGift" data-t="toGiftBtn"></button>
     <div class="vouch">
-      <p class="hint" id="gh">Got you a little something. Hold the ribbon till it comes undone.</p>
+      <p class="hint" id="gh" data-t="giftHint"></p>
       <svg class="gsv" id="gsv" viewBox="0 0 220 215" role="button" tabindex="0" aria-label="Hold to open the gift">
         <defs>
           <linearGradient id="gf" x1="0" x2="1"><stop offset="0" stop-color="#e2475f"/><stop offset="1" stop-color="#a82541"/></linearGradient>
@@ -299,11 +299,49 @@ footer{text-align:center;color:var(--mute);font-size:1rem;padding-bottom:50px}
     </div>
   </div>
 </div></section>
-<footer>Made with love · @Gaanggers <span id="yr"></span></footer>
+<footer>Made with love · @Ganggers <span id="yr"></span></footer>
 
 <script>
 (function(){
   var $=function(i){return document.getElementById(i)};
+  /* ================= EDIT YOUR WORDS HERE =================
+     Everything the page says lives in this one block.
+     Use <br> for a line break. Keep the quotes and commas.
+     Keep exactly 6 ornaments. {n} in "progress" is the counter. */
+  var TEXT={
+    toName:"(your bf/gf name)",
+    fromName:"Warm regards, @Gaanggers",
+    wish:"Okay, I made you a little something.<br>Hope you like it.",
+    frostHint:"Go on, wipe it off",
+    skipBtn:"✦",
+    keepGoing:"keep going",
+    treeTitle:"Our little tree",
+    treeHint:"Tap every ornament. Each one’s something I should tell you more often.",
+    treeStart:"Go ahead, tap one…",
+    progress:"{n} of 6 lit",
+    allLit:"All lit",
+    toLetterBtn:"Open the letter",
+    lockText:"There’s a letter in here for you. Light up all the ornaments first.",
+    letterHi:"Hey",
+    letter1:"So. I’m bad at big speeches, so I’ll keep it short. This year was a lot, but the best parts were mostly just regular days with you. Funny how that works.",
+    letter2:"All I want for Christmas is a lazy morning next to you, coffee in hand, telling the same stories you’ve heard a hundred times. Love you lots. Merry Christmas.",
+    signoff:"XOXO,",
+    toGiftBtn:"Wait, there’s more",
+    giftHint:"Got you a little something. Hold the ribbon till it comes undone.",
+    globeHint:"It’s a snow globe! Shake it, then tap it for some Christmas music. Tap again to stop.",
+    ornaments:[
+      ["The beginning","Honestly? I think I was done for the first time you laughed with your whole face. I’ve been trying to get that laugh out of you ever since."],
+      ["Patience","Thanks for putting up with me on my off days. You never made me feel like too much."],
+      ["That first long talk","We talked for hours and it felt like ten minutes. I think I kinda knew right then."],
+      ["Little things","It’s the tiny stuff. Like when you say “take care” and I just carry it around all day."],
+      ["Home","When everything’s too much, you’re where I want to be. That’s it, that’s the whole thing."],
+      ["Next year","No big plans needed. I just want next year to have you in it. Wherever."]
+    ]
+  };
+  /* ================= end of editable words ================= */
+  document.querySelectorAll("[data-t]").forEach(function(e){e.innerHTML=TEXT[e.getAttribute("data-t")]});
+  $("n1").textContent=TEXT.toName;$("n2").textContent=TEXT.toName;$("n3").textContent=TEXT.fromName;
+  $("prog").textContent=TEXT.progress.replace("{n}",0);
   $("yr").textContent=new Date().getFullYear();
   var ST=[document.querySelector(".hero"),document.querySelector("section.tree"),$("letterSec")];
   function go(n){ST.forEach(function(e,i){e.classList.toggle("on",i===n)})}
@@ -312,11 +350,11 @@ footer{text-align:center;color:var(--mute);font-size:1rem;padding-bottom:50px}
   $("toGift").onclick=function(){$("open").classList.add("gift")};
   /* nama */
   var ids=["n1","n2","n3"],sv={};
-  try{sv=JSON.parse(localStorage.getItem("xm2")||"{}")}catch(e){}
+  
   ids.forEach(function(id){var el=$(id);if(sv[id])el.textContent=sv[id];
     el.addEventListener("input",function(){
       if(id==="n1")$("n2").textContent=el.textContent;if(id==="n2")$("n1").textContent=el.textContent;
-      var o={};ids.forEach(function(k){o[k]=$(k).textContent});try{localStorage.setItem("xm2",JSON.stringify(o))}catch(e){}});});
+      var o={};ids.forEach(function(k){o[k]=$(k).textContent});});});
 
   /* salju + konfeti */
   var sc=$("snow"),sg=sc.getContext("2d"),F=[],P=[],W,H,calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -337,14 +375,14 @@ footer{text-align:center;color:var(--mute);font-size:1rem;padding-bottom:50px}
     g.fillStyle=gr;g.fillRect(0,0,fw,fh);
     for(var i=0;i<2600;i++){g.fillStyle="rgba(255,255,255,"+(Math.random()*.35)+")";g.beginPath();g.arc(Math.random()*fw,Math.random()*fh,Math.random()*2.2,0,6.3);g.fill()}
     g.fillStyle="rgba(60,90,130,.55)";g.font="italic 26px 'Cormorant Garamond',Georgia,serif";g.textAlign="center";
-    g.fillText("go on, wipe it off",fw/2,fh*.5);
+    g.fillText(TEXT.frostHint,fw/2,fh*.5);
   }
   paint();
   function pos(e){var r=fc.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]}
   function wipe(a,b){g.globalCompositeOperation="destination-out";g.lineCap="round";g.lineJoin="round";
     g.lineWidth=Math.max(56,fw*.11);g.shadowBlur=22;g.shadowColor="#000";g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke();
     g.globalCompositeOperation="source-over";g.shadowBlur=0}
-  function clearAll(){if(done)return;done=true;fc.classList.add("gone");$("skip").textContent="Keep going ✦";$("words").classList.add("go");burst()}
+  function clearAll(){if(done)return;done=true;fc.classList.add("gone");$("skip").textContent=TEXT.keepGoing;$("words").classList.add("go");burst()}
   function check(){var d=g.getImageData(0,0,fw,fh).data,n=0,t=0;
     for(var y=0;y<fh;y+=18)for(var x=0;x<fw;x+=18){t++;if(d[(y*fw+x)*4+3]<60)n++}
     if(n/t>.38)clearAll()}
@@ -356,12 +394,12 @@ footer{text-align:center;color:var(--mute);font-size:1rem;padding-bottom:50px}
   addEventListener("resize",function(){if(!done)paint()});
 
   /* pohon + ornamen */
-  var M=[["The beginning","Honestly? I think I was done for the first time you laughed with your whole face. I’ve been trying to get that laugh out of you ever since."],
-   ["Patience","Thanks for putting up with me on my off days. You never made me feel like too much."],
-   ["That first long talk","We talked for hours and it felt like ten minutes. I think I kinda knew right then."],
-   ["Little things","It’s the tiny stuff. Like when you say “take care” and I just carry it around all day."],
-   ["Home","When everything’s too much, you’re where I want to be. That’s it, that’s the whole thing."],
-   ["Next year","No big plans needed. I just want next year to have you in it. Wherever."]];
+  var M=TEXT.ornaments;
+   
+   
+   
+   
+   
   var pts=[[150,88,"#e0506b"],[126,162,"#ffb347"],[178,180,"#6fa8ff"],[98,246,"#ffb347"],[160,238,"#e0506b"],[210,272,"#6fd1b4"]];
   var NS="http://www.w3.org/2000/svg",tr=$("tree"),opened={},cnt=0;
   var tg=$("tiers"),sd=7;function rnd(){sd=(sd*9301+49297)%233280;return sd/233280}
@@ -388,10 +426,10 @@ footer{text-align:center;color:var(--mute);font-size:1rem;padding-bottom:50px}
     var X=p[0],Y=p[1],cc=p[2];gEl.innerHTML='<circle class="g" cx="'+X+'" cy="'+Y+'" r="22" fill="'+cc+'" opacity="0" style="filter:blur(8px)"/><circle class="p" cx="'+X+'" cy="'+Y+'" r="10" fill="'+cc+'" opacity="0"/><path d="M'+X+' '+(Y-20)+'V'+(Y-12)+'" stroke="#e5c06a" stroke-width="1.2"/><rect x="'+(X-3.5)+'" y="'+(Y-15)+'" width="7" height="5" rx="1.5" fill="#e5c06a"/><circle class="b" cx="'+X+'" cy="'+Y+'" r="12" fill="'+cc+'"/><path d="M'+(X-11.5)+' '+(Y+1)+'Q'+X+' '+(Y+7)+' '+(X+11.5)+' '+(Y+1)+'" stroke="#fff" stroke-opacity=".5" stroke-width="2" fill="none"/><circle cx="'+X+'" cy="'+Y+'" r="12" fill="url(#sph)"/><circle cx="'+X+'" cy="'+Y+'" r="24" fill="transparent"/>';
     function go(){
       $("card").innerHTML="<b>"+M[i][0]+"</b><p>"+M[i][1]+"</p>";
-      if(!opened[i]){opened[i]=1;cnt++;gEl.classList.add("on");gEl.classList.remove("pulse");$("prog").textContent=cnt+" of 6 lit";if(cnt===6)unlock()}}
+      if(!opened[i]){opened[i]=1;cnt++;gEl.classList.add("on");gEl.classList.remove("pulse");$("prog").textContent=TEXT.progress.replace("{n}",cnt);if(cnt===6)unlock()}}
     gEl.addEventListener("click",go);gEl.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}});
     tr.appendChild(gEl)});
-  function unlock(){$("star").classList.add("lit");burst();$("prog").textContent="All lit";
+  function unlock(){$("star").classList.add("lit");burst();$("prog").textContent=TEXT.allLit;
     $("toLetter").classList.add("show")}
   (function(){
     var gs=$("gsv"),lid=$("lid"),bi=$("bi"),pr=0,hold=false,op=false,raf;
@@ -400,7 +438,7 @@ footer{text-align:center;color:var(--mute);font-size:1rem;padding-bottom:50px}
       bi.style.width=pr*100+"%";lid.style.transform="rotate("+(Math.sin(pr*60)*pr*7)+"deg) translateY("+(-pr*5)+"px)";
       raf=requestAnimationFrame(step)}
     function openG(){op=true;hold=false;bi.style.width="100%";lid.style.transform="";gs.classList.add("open");
-      $("gh").textContent="It’s a snow globe! Shake it, then tap it for some Christmas music. Tap again to stop.";burst();setTimeout(function(){document.querySelector(".gsv").style.display="none";document.querySelector(".bar").style.display="none";$("jar").classList.add("show");startGlobe()},1100)}
+      $("gh").textContent=TEXT.globeHint;burst();setTimeout(function(){document.querySelector(".gsv").style.display="none";document.querySelector(".bar").style.display="none";$("jar").classList.add("show");startGlobe()},1100)}
     function rel(){hold=false;if(op)return;pr=0;bi.style.width="0";lid.style.transform=""}
     gs.addEventListener("pointerdown",function(){if(op)return;hold=true;cancelAnimationFrame(raf);raf=requestAnimationFrame(step)});
     ["pointerup","pointerleave","pointercancel"].forEach(function(n){gs.addEventListener(n,rel)});
@@ -408,20 +446,26 @@ footer{text-align:center;color:var(--mute);font-size:1rem;padding-bottom:50px}
     var gbInit=false,AC,master,playing=false,endT,T0=0,nextT=0;
     var Fq={C4:261.63,D4:293.66,E4:329.63,F4:349.23,G4:392,A4:440,B4:493.88,C5:523.25,D5:587.33,E5:659.25,F5:698.46};
     var V=[["G4",1],["C5",1],["C5",.5],["D5",.5],["C5",.5],["B4",.5],["A4",1],["A4",1],["A4",1],["D5",1],["D5",.5],["E5",.5],["D5",.5],["C5",.5],["B4",1],["G4",1],["G4",1],["E5",1],["E5",.5],["F5",.5],["E5",.5],["D5",.5],["C5",1],["A4",1],["G4",.5],["G4",.5],["A4",1],["D5",1],["B4",1],["C5",3]];
-    var SN=V.concat(V);
+    
     function note(f,t,d){var o=AC.createOscillator(),o2=AC.createOscillator(),g=AC.createGain(),g2=AC.createGain();
       o.type="sine";o2.type="triangle";o.frequency.value=f;o2.frequency.value=f*4;g2.gain.value=.12;
       g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.4,t+.008);g.gain.exponentialRampToValueAtTime(.001,t+Math.max(d*1.2,.7));
       o.connect(g);o2.connect(g2);g2.connect(g);g.connect(master);o.start(t);o2.start(t);o.stop(t+1.8);o2.stop(t+1.8)}
     function bell(t,a){[2400,3270,4310].forEach(function(f){var os=AC.createOscillator(),g=AC.createGain();os.type="sine";os.frequency.value=f*(1+Math.random()*.02);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(a,t+.004);g.gain.exponentialRampToValueAtTime(.0005,t+.22);os.connect(g);g.connect(master);os.start(t);os.stop(t+.3)})}
-    function sched(t){var b=.42,t0=t,q=0;SN.forEach(function(n){note(Fq[n[0]],t,n[1]*b);t+=n[1]*b});for(var k=t0;k<t;k+=b*.5,q++){bell(k,q%2?.03:.06)}return t}
-    function loopM(){if(!playing)return;nextT=sched(Math.max(nextT,AC.currentTime+.05));endT=setTimeout(loopM,(nextT-AC.currentTime)*1000-2000)}
+    var pass=0,CC=[130.81,[261.63,329.63,392]],CF=[174.61,[220,261.63,349.23]],CG=[196,[246.94,293.66,392]],PR=[CC,CF,CG,CC,CC,CF,CG,CC];
+    function soft(f,t,d,v){var o=AC.createOscillator(),g=AC.createGain();o.type="triangle";o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(master);o.start(t);o.stop(t+d+.1)}
+    function sched(t){var b=.42,t0=t,q=0,sh=Math.pow(2,((pass%4)<2?0:2)/12);
+      V.forEach(function(n){note(Fq[n[0]]*sh,t,n[1]*b);t+=n[1]*b});
+      for(var k=t0;k<t;k+=b*.5,q++){bell(k,q%2?.03:.06)}
+      PR.forEach(function(c,i){var s=t0+b*(1+3*i);soft(c[0]*sh,s,b*2.6,.16);c[1].forEach(function(f){soft(f*sh,s+b,b*.9,.05);soft(f*sh,s+b*2,b*.9,.05)})});
+      pass++;return t}
+    function loopM(){if(!playing)return;while(nextT-AC.currentTime<6){nextT=sched(Math.max(nextT,AC.currentTime+.05))}}
     function stopM(){playing=false;$("key").classList.remove("on");clearTimeout(endT);if(master)master.gain.setTargetAtTime(0,AC.currentTime,.08)}
     function playM(){var A=window.AudioContext||window.webkitAudioContext;if(!A)return;AC=AC||new A();if(AC.state==="suspended")AC.resume();
       var cp=AC.createDynamicsCompressor();cp.threshold.value=-14;cp.ratio.value=6;master=AC.createGain();master.gain.value=2.2;master.connect(cp);cp.connect(AC.destination);
       T0=AC.currentTime+.15;nextT=sched(T0);
       
-      playing=true;$("key").classList.add("on");clearTimeout(endT);endT=setTimeout(loopM,(nextT-AC.currentTime)*1000-2000)}
+      playing=true;$("key").classList.add("on");clearTimeout(endT);endT=setInterval(loopM,500)}
     function startGlobe(){
       if(gbInit)return;gbInit=true;
       var gb=$("gb"),fl=$("flk"),S=[],i,lx=null,ly=0,moved=0,lastB=-1;

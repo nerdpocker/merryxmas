@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Merry Xmas</title>
+<title>Merry Christmas, Love</title>
 <link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&family=Caveat:wght@500&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0b1226;--bg2:#15244a;--ink:#eaf0fa;--mute:#9fb0cc;--amber:#ffb347;--berry:#e0506b;--pine:#1f5a49;
@@ -122,6 +122,15 @@ h2{font-size:1.7rem}
 .nx{display:none;position:fixed;z-index:6;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.45);color:#fff;border-radius:99px;padding:9px 22px;font:inherit;font-size:1.1rem;cursor:pointer;white-space:nowrap;-webkit-tap-highlight-color:transparent;animation:nxin .6s both}
 .nx.show{display:block}
 @keyframes nxin{from{opacity:0;transform:translateX(-50%) translateY(14px)}to{opacity:1;transform:translateX(-50%)}}
+/* tombol: jelas terlihat & tidak terlalu ke bawah */
+.skip,.nx{background:rgba(11,18,38,.94);color:#fff;border:1px solid var(--amber);border-radius:99px;padding:11px 26px;font:inherit;font-size:1.15rem;font-weight:600;box-shadow:0 6px 22px rgba(0,0,0,.45),0 0 18px rgba(255,179,71,.35)}
+.skip{bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+.nx{position:static;transform:none;margin:14px auto 0;width:max-content;animation:nx2 .6s both}
+.nx.show{display:block}
+@keyframes nx2{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+section.tree{padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}
+#letterSec{padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}
+svg.t{height:min(40svh,380px)}
 .bar{width:150px;height:3px;border-radius:3px;background:rgba(255,255,255,.15);margin:14px auto 0;overflow:hidden;transition:opacity .5s}
 .bar i{display:block;height:100%;width:0;background:var(--amber)}
 .gsv.open ~ .bar{opacity:0}
@@ -172,7 +181,7 @@ footer{text-align:center;color:var(--mute);font-size:1rem;padding-bottom:50px}
     <rect x="175" y="498" width="30" height="26" rx="2" fill="#ffd27a"/><rect x="175" y="498" width="30" height="26" rx="2" fill="none" stroke="#5b2a2e" stroke-width="2"/>
   </svg>
   <div class="words" id="words">
-    <small>for <span contenteditable="true" spellcheck="false" id="n1">(your bf/gf name)</span></small>
+    <small>for <span contenteditable="true" spellcheck="false" id="n1">Love</span></small>
     <h1><span class="l1">Merry</span><span class="l2">Christmas</span></h1>
     <svg class="holly" viewBox="0 0 220 44" aria-hidden="true">
       <path d="M8 22H50M170 22H212" stroke="#ffcf63" stroke-width="1.3" stroke-linecap="round"/>
@@ -216,7 +225,7 @@ footer{text-align:center;color:var(--mute);font-size:1rem;padding-bottom:50px}
   </svg>
   <div class="card" id="card"><p style="color:var(--mute)">Go ahead, tap one…</p></div>
   <div class="prog" id="prog">0 of 6 lit</div>
-  <button class="nx" id="toLetter">Open the letter</button>
+  <button class="nx" id="toLetter">Open the letter ✦</button>
 </div></section>
 
 <section id="letterSec"><div class="wrap">
@@ -228,7 +237,7 @@ footer{text-align:center;color:var(--mute);font-size:1rem;padding-bottom:50px}
       <p contenteditable="true" spellcheck="false" style="border:0">All I want for Christmas is a lazy morning next to you, coffee in hand, telling the same stories you’ve heard a hundred times. Love you lots. Merry Christmas.</p>
       <p class="ttd">xo,<br><span contenteditable="true" spellcheck="false" id="n3">Me</span></p>
     </div>
-    <button class="nx show" id="toGift">Wait, there’s more</button>
+    <button class="nx show" id="toGift">Wait, there’s more ✦</button>
     <div class="vouch">
       <p class="hint" id="gh">Got you a little something. Hold the ribbon till it comes undone.</p>
       <svg class="gsv" id="gsv" viewBox="0 0 220 215" role="button" tabindex="0" aria-label="Hold to open the gift">
@@ -350,7 +359,7 @@ footer{text-align:center;color:var(--mute);font-size:1rem;padding-bottom:50px}
   var M=[["The beginning","Honestly? I think I was done for the first time you laughed with your whole face. I’ve been trying to get that laugh out of you ever since."],
    ["Patience","Thanks for putting up with me on my off days. You never made me feel like too much."],
    ["That first long talk","We talked for hours and it felt like ten minutes. I think I kinda knew right then."],
-   ["Little things","It’s the tiny stuff. Like when you say “take caree” and I just carry it around all day."],
+   ["Little things","It’s the tiny stuff. Like when you say “take care” and I just carry it around all day."],
    ["Home","When everything’s too much, you’re where I want to be. That’s it, that’s the whole thing."],
    ["Next year","No big plans needed. I just want next year to have you in it. Wherever."]];
   var pts=[[150,88,"#e0506b"],[126,162,"#ffb347"],[178,180,"#6fa8ff"],[98,246,"#ffb347"],[160,238,"#e0506b"],[210,272,"#6fd1b4"]];

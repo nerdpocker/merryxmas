@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Merry Christmas, Love</title>
+<title>Merry Xmas, Love</title>
 <link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&family=Caveat:wght@500&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0b1226;--bg2:#15244a;--ink:#eaf0fa;--mute:#9fb0cc;--amber:#ffb347;--berry:#e0506b;--pine:#1f5a49;
@@ -225,7 +225,7 @@ footer{text-align:center;color:var(--mute);font-size:1rem;padding-bottom:50px}
   </svg>
   <div class="card" id="card"><p style="color:var(--mute)">Go ahead, tap one…</p></div>
   <div class="prog" id="prog">0 of 6 lit</div>
-  <button class="nx" id="toLetter">Open the letter ✦</button>
+  <button class="nx" id="toLetter">Open the letter</button>
 </div></section>
 
 <section id="letterSec"><div class="wrap">
@@ -237,7 +237,7 @@ footer{text-align:center;color:var(--mute);font-size:1rem;padding-bottom:50px}
       <p contenteditable="true" spellcheck="false" style="border:0">All I want for Christmas is a lazy morning next to you, coffee in hand, telling the same stories you’ve heard a hundred times. Love you lots. Merry Christmas.</p>
       <p class="ttd">xo,<br><span contenteditable="true" spellcheck="false" id="n3">Me</span></p>
     </div>
-    <button class="nx show" id="toGift">Wait, there’s more ✦</button>
+    <button class="nx show" id="toGift">Wait, there’s more</button>
     <div class="vouch">
       <p class="hint" id="gh">Got you a little something. Hold the ribbon till it comes undone.</p>
       <svg class="gsv" id="gsv" viewBox="0 0 220 215" role="button" tabindex="0" aria-label="Hold to open the gift">
@@ -299,7 +299,7 @@ footer{text-align:center;color:var(--mute);font-size:1rem;padding-bottom:50px}
     </div>
   </div>
 </div></section>
-<footer>Made with love · Christmas <span id="yr"></span></footer>
+<footer>Made with love · @Gaanggers <span id="yr"></span></footer>
 
 <script>
 (function(){
@@ -391,7 +391,7 @@ footer{text-align:center;color:var(--mute);font-size:1rem;padding-bottom:50px}
       if(!opened[i]){opened[i]=1;cnt++;gEl.classList.add("on");gEl.classList.remove("pulse");$("prog").textContent=cnt+" of 6 lit";if(cnt===6)unlock()}}
     gEl.addEventListener("click",go);gEl.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}});
     tr.appendChild(gEl)});
-  function unlock(){$("star").classList.add("lit");burst();$("prog").textContent="All lit ✦";
+  function unlock(){$("star").classList.add("lit");burst();$("prog").textContent="All lit";
     $("toLetter").classList.add("show")}
   (function(){
     var gs=$("gsv"),lid=$("lid"),bi=$("bi"),pr=0,hold=false,op=false,raf;
@@ -411,14 +411,14 @@ footer{text-align:center;color:var(--mute);font-size:1rem;padding-bottom:50px}
     var SN=V.concat(V);
     function note(f,t,d){var o=AC.createOscillator(),o2=AC.createOscillator(),g=AC.createGain(),g2=AC.createGain();
       o.type="sine";o2.type="triangle";o.frequency.value=f;o2.frequency.value=f*4;g2.gain.value=.12;
-      g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.28,t+.008);g.gain.exponentialRampToValueAtTime(.001,t+Math.max(d*1.2,.7));
+      g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.4,t+.008);g.gain.exponentialRampToValueAtTime(.001,t+Math.max(d*1.2,.7));
       o.connect(g);o2.connect(g2);g2.connect(g);g.connect(master);o.start(t);o2.start(t);o.stop(t+1.8);o2.stop(t+1.8)}
     function bell(t,a){[2400,3270,4310].forEach(function(f){var os=AC.createOscillator(),g=AC.createGain();os.type="sine";os.frequency.value=f*(1+Math.random()*.02);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(a,t+.004);g.gain.exponentialRampToValueAtTime(.0005,t+.22);os.connect(g);g.connect(master);os.start(t);os.stop(t+.3)})}
-    function sched(t){var b=.42,t0=t,q=0;SN.forEach(function(n){note(Fq[n[0]],t,n[1]*b);t+=n[1]*b});for(var k=t0;k<t;k+=b*.5,q++){bell(k,q%2?.016:.034)}return t}
+    function sched(t){var b=.42,t0=t,q=0;SN.forEach(function(n){note(Fq[n[0]],t,n[1]*b);t+=n[1]*b});for(var k=t0;k<t;k+=b*.5,q++){bell(k,q%2?.03:.06)}return t}
     function loopM(){if(!playing)return;nextT=sched(Math.max(nextT,AC.currentTime+.05));endT=setTimeout(loopM,(nextT-AC.currentTime)*1000-2000)}
     function stopM(){playing=false;$("key").classList.remove("on");clearTimeout(endT);if(master)master.gain.setTargetAtTime(0,AC.currentTime,.08)}
     function playM(){var A=window.AudioContext||window.webkitAudioContext;if(!A)return;AC=AC||new A();if(AC.state==="suspended")AC.resume();
-      master=AC.createGain();master.gain.value=.5;master.connect(AC.destination);
+      var cp=AC.createDynamicsCompressor();cp.threshold.value=-14;cp.ratio.value=6;master=AC.createGain();master.gain.value=2.2;master.connect(cp);cp.connect(AC.destination);
       T0=AC.currentTime+.15;nextT=sched(T0);
       
       playing=true;$("key").classList.add("on");clearTimeout(endT);endT=setTimeout(loopM,(nextT-AC.currentTime)*1000-2000)}
